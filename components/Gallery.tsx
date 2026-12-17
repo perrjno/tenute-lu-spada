@@ -27,7 +27,7 @@ export default function Gallery() {
       <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:thin]">
         {items.map((it, n) => (
           <li key={it.src} className="w-[62vw] shrink-0 snap-start sm:w-[32vw] lg:w-[22vw]">
-            <button onClick={() => setI(n)} className="group block w-full overflow-hidden rounded-sm bg-pietra/60">
+            <button onClick={() => setI(n)} className="group relative block w-full overflow-hidden rounded-sm bg-pietra/60">
               <span className="sr-only">Ingrandisci: {it.alt}</span>
               <Image src={it.src} alt="" width={600} height={800} sizes="(min-width:1024px) 22vw, 62vw" className="aspect-[3/4] w-full object-contain p-4 transition duration-500 group-hover:scale-[1.04]" />
             </button>

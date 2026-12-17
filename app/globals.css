@@ -24,6 +24,7 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 ::selection { background: var(--color-oro-chiaro); color: var(--color-cillarese-deep); }
 

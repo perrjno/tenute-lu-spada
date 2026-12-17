@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { lines, wines } from "@/lib/content";
+import { details, lines, wines } from "@/lib/content";
 import { useInView, useWebGL } from "./hooks";
 
 const Bottle = dynamic(() => import("./three/Bottle"), { ssr: false });
@@ -68,6 +68,19 @@ export default function Wines() {
               <p className="text-sm text-pietra/70">{wine.line} · {wine.denomination}{wine.organic ? " · biologico" : ""}</p>
               <h3 className="display mt-1 text-5xl">{wine.name}</h3>
               <p className="measure mt-3 text-pietra">{wine.note}</p>
+              <dl className="mt-6 grid gap-x-8 gap-y-4 text-[0.95rem] sm:grid-cols-2">
+                {[
+                  ["Al calice", details[wine.slug].taste],
+                  ["In vigna e in cantina", details[wine.slug].cellar],
+                  ["A tavola", details[wine.slug].pairing],
+                  ["Alcol e servizio", [details[wine.slug].alcohol, details[wine.slug].serve].filter(Boolean).join(" · ")],
+                ].map(([k, v]) => (
+                  <div key={k} className="border-t border-calce/10 pt-3">
+                    <dt className="text-sm text-oro-chiaro">{k}</dt>
+                    <dd className="mt-1 text-pietra/85">{v}</dd>
+                  </div>
+                ))}
+              </dl>
               <a href="https://tenuteluspada.it/negozio/" target="_blank" rel="noopener noreferrer" className="mt-6 inline-block rounded-full border border-oro px-6 py-3 text-sm font-medium text-oro-chiaro transition hover:bg-oro hover:text-cillarese-deep">
                 Acquista nello shop
               </a>

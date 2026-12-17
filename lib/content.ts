@@ -72,6 +72,19 @@ export const wines: Wine[] = [
   },
 ];
 
+// Schede prodotto di tenuteluspada.it (alcol, cantina, profilo, abbinamenti, servizio).
+export const details: Record<string, { alcohol: string; cellar: string; taste: string; pairing: string; serve?: string }> = {
+  masada: { alcohol: "13,5%", cellar: "Alberello, vendemmia a mano. Macerazione di 10 giorni; affinamento 15% in barrique di rovere americano e 85% in acciaio.", taste: "Rubino vivo; frutto maturo, caffè tostato, spezie e note balsamiche. Sorso ricco, fresco e sapido, tannino consistente.", pairing: "Carni rosse alla brace, formaggi a pasta dura, parmigiane.", serve: "18–20 °C" },
+  philonianum: { alcohol: "13%", cellar: "Susumaniello in purezza, vendemmia a mano a inizio ottobre. Un anno in acciaio e tre mesi in bottiglia.", taste: "Ciliegia scura, prugna, viola, pepe nero, alloro e tabacco. Acidità importante, sorso dinamico.", pairing: "Carni in umido o alla brace con cicorie o cime di rapa, braciole al sugo, bombette.", serve: "18–20 °C" },
+  laenius: { alcohol: "14%", cellar: "Spalliera a cordone speronato, vendemmia nella seconda decade di settembre. Un anno in acciaio e tre mesi in bottiglia.", taste: "Amarena, prugna, mirtillo, cannella e macchia mediterranea. Croccante, tannino setoso.", pairing: "Salumi, pecorino, anatra, maiale, risotti ai funghi.", serve: "18–20 °C" },
+  moriglione: { alcohol: "13,5%", cellar: "Alberello su terreno argilloso a livello del mare, vendemmia a mano a inizio settembre. Acciaio, poi bottiglia.", taste: "Frutti rossi maturi, liquirizia e spezie. Elegante, scorrevole, fresco e persistente.", pairing: "Primi con sughi robusti, carni alla brace, formaggi stagionati, zuppe di legumi." },
+  nyroca: { alcohol: "13,5%", cellar: "Negroamaro in purezza, vendemmia a mano a fine settembre. Dodici mesi in acciaio e tre in bottiglia.", taste: "Viola, lampone e fico secco. Morbido e vellutato, con buona freschezza.", pairing: "Orecchiette al sugo con cacioricotta, polpette alla brace, selvaggina, funghi.", serve: "18–20 °C" },
+  avocetta: { alcohol: "12%", cellar: "Guyot, vendemmia a mano a inizio settembre. Fermentazione a 16–18 °C, affinamento in acciaio.", taste: "Frutta bianca e gialla, mango, ananas, fiori bianchi, lavanda. Morbido e succoso, chiude su bergamotto e pepe bianco.", pairing: "Pesce, crostacei, ostriche, sushi, mozzarella di bufala.", serve: "8–10 °C" },
+  tuffetto: { alcohol: "13%", cellar: "Spalliera, vendemmia a mano a metà settembre. Acciaio a temperatura controllata.", taste: "Cerasuolo con riflessi corallo; ciliegia, lampone, ribes. Secco, fresco, finale ammandorlato.", pairing: "A tutto pasto: pepata di cozze, spaghetti ai frutti di mare, carni bianche.", serve: "10–12 °C" },
+  grigiombra: { alcohol: "13%", cellar: "Guyot, vendemmia a mano a inizio settembre. Affinamento in acciaio. Edizione limitata.", taste: "Pesca bianca, nespola, agrumi e gelsomino. Secco, acidità guizzante, finale sapido.", pairing: "Aperitivo, crudi di mare, tartare, primi di pesce.", serve: "8–10 °C" },
+  fuocorosa: { alcohol: "12%", cellar: "Spalliera, vendemmia a mano a metà settembre. Affinamento in acciaio. Edizione limitata.", taste: "Rosa antico; petali di rosa, ciclamino, agrumi e salmastro. Secco, fresco e sapido.", pairing: "Aperitivo, zuppe e brodetti di pesce, crostacei, formaggi giovani.", serve: "10–12 °C" },
+};
+
 export const lines = [
   { name: "Linea Storia", text: "Ispirata a Masada: nel 1986 La Stampa raccontò delle anfore brindisine ritrovate lì, con incisi il vino Philonianum e il viticoltore Laenius. La Storia è Vino." },
   { name: "Linea Lago", text: "Dedicata all'oasi del lago del Cillarese e ai suoi uccelli migratori e acquatici, che nidificano e svernano accanto ai vigneti." },
