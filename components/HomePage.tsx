@@ -40,10 +40,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             </figure>
           </div>
 
-          <div className="mt-20 grid gap-4 md:grid-cols-[1.6fr_1fr]">
-            <Photo k="masseria-pergolato" alt={t.ph["masseria-pergolato"]} ratio="aspect-[3/2]" sizes="(min-width:768px) 60vw, 100vw" />
-            <Photo k="masseria-corte" alt={t.ph["masseria-corte"]} ratio="aspect-[3/2] md:aspect-auto" sizes="(min-width:768px) 38vw, 100vw" />
-          </div>
+          <Photo k="masseria-pergolato" alt={t.ph["masseria-pergolato"]} ratio="aspect-[3/2] md:aspect-[21/9]" sizes="100vw" className="mt-20" />
 
           <h3 className="display mt-24 text-4xl text-cillarese">{t.people}</h3>
           <ul className="mt-8 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -126,9 +123,9 @@ export default function HomePage({ lang }: { lang: Lang }) {
             </div>
             <p className="measure mt-6 text-lg text-pietra">{t.expIntro}</p>
             <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3">
-              <Photo k="cena-tra-i-filari" alt={t.ph["cena-tra-i-filari"]} ratio="aspect-[4/5]" sizes="(min-width:768px) 33vw, 50vw" />
+              <Photo k="masseria-corte" alt={t.ph["masseria-corte"]} ratio="aspect-[4/5]" sizes="(min-width:768px) 33vw, 50vw" />
               <Photo k="filari-sera" alt={t.ph["filari-sera"]} ratio="aspect-[4/5]" sizes="(min-width:768px) 33vw, 50vw" />
-              <Photo k="cena-pergolato" alt={t.ph["cena-pergolato"]} ratio="aspect-[4/5]" sizes="33vw" className="hidden md:block" />
+              <Photo k="calice-tavola" alt={t.ph["calice-tavola"]} ratio="aspect-[4/5]" sizes="33vw" className="hidden md:block" />
             </div>
             <ul className="mt-14 border-t border-calce/15">
               {experiences.map((x) => (

@@ -13,6 +13,7 @@ export type Wine = {
   glass: string; // colore del vetro per la bottiglia 3D
   liquid: string;
   label: string;
+  cap: string; // colore della capsula, dalla foto ufficiale
 };
 
 export const wines: Wine[] = [
@@ -20,55 +21,55 @@ export const wines: Wine[] = [
     slug: "masada", name: "Masada", line: "Linea Storia", type: "Rosso", grape: "Negroamaro",
     denomination: "Brindisi DOC", organic: false,
     note: "Il simbolo della cantina, dall'ettaro di Negroamaro ad alberello di oltre sessant'anni.",
-    img: "/img/masada.jpg", glass: "#1b2a1f", liquid: "#3e0d17", label: "#efe6d2",
+    img: "/img/bt/masada.jpg", glass: "#1e1f23", liquid: "#3e0d17", label: "#efe6d2", cap: "#27282d",
   },
   {
     slug: "philonianum", name: "Philonianum", line: "Linea Storia", type: "Rosso", grape: "Susumaniello",
     denomination: "Salento IGT", organic: true,
     note: "Prende il nome dal vino inciso sulle anfore brindisine ritrovate a Masada.",
-    img: "/img/philonianum.jpg", glass: "#1b2a1f", liquid: "#45101b", label: "#efe6d2",
+    img: "/img/bt/philonianum.jpg", glass: "#151517", liquid: "#45101b", label: "#efe6d2", cap: "#161618",
   },
   {
     slug: "laenius", name: "Laenius", line: "Linea Storia", type: "Rosso", grape: "Malvasia Nera di Brindisi",
     denomination: "Salento IGT", organic: false,
     note: "Dedicato a Laenius, il viticoltore brindisino citato sulle stesse anfore.",
-    img: "/img/laenius.jpg", glass: "#1b2a1f", liquid: "#3a0c15", label: "#efe6d2",
+    img: "/img/bt/laenius.png", glass: "#202024", liquid: "#3a0c15", label: "#efe6d2", cap: "#1c1c1a",
   },
   {
     slug: "moriglione", name: "Moriglione", line: "Linea Lago", type: "Rosso", grape: "Primitivo",
     denomination: "Salento IGT", organic: true,
     note: "Primitivo rosso della linea dedicata agli uccelli dell'oasi del Cillarese.",
-    img: "/img/moriglione.jpg", glass: "#22301f", liquid: "#4a1220", label: "#f4efe3",
+    img: "/img/bt/moriglione.jpg", glass: "#1a1415", liquid: "#4a1220", label: "#f4efe3", cap: "#311a20",
   },
   {
     slug: "nyroca", name: "Nyroca", line: "Linea Lago", type: "Rosso", grape: "Negroamaro",
     denomination: "Salento IGT", organic: true,
     note: "Negroamaro rosso, linea Lago: il rispetto per la biodiversità come missione.",
-    img: "/img/nyroca.jpg", glass: "#22301f", liquid: "#3e0d17", label: "#f4efe3",
+    img: "/img/bt/nyroca.jpg", glass: "#131315", liquid: "#3e0d17", label: "#f4efe3", cap: "#464d57",
   },
   {
     slug: "avocetta", name: "Avocetta", line: "Linea Lago", type: "Bianco", grape: "Minutolo",
     denomination: "Salento IGT", organic: true,
     note: "Minutolo bianco, linea Lago.",
-    img: "/img/avocetta.jpg", glass: "#cfd8c4", liquid: "#e4d48f", label: "#f4efe3",
+    img: "/img/bt/avocetta.png", glass: "#493301", liquid: "#e4d48f", label: "#f4efe3", cap: "#19221e",
   },
   {
     slug: "tuffetto", name: "Tuffetto", line: "Linea Lago", type: "Rosato", grape: "Negroamaro",
     denomination: "Salento IGT", organic: true,
     note: "Negroamaro rosato, linea Lago.",
-    img: "/img/tuffetto.jpg", glass: "#dfe3d8", liquid: "#e79a8a", label: "#f4efe3",
+    img: "/img/bt/tuffetto.jpg", glass: "#772319", liquid: "#e79a8a", label: "#f4efe3", cap: "#beb59a",
   },
   {
     slug: "grigiombra", name: "Grigiombra", line: "Edizioni speciali", type: "Bianco", grape: "Vermentino",
     denomination: "Salento IGT", organic: true,
     note: "Un Vermentino affacciato sull'Adriatico. Foglia d'Oro della Guida Bio 2027 ed Eccellenza AIS Vitae 2027.",
-    img: "/img/grigiombra.jpg", glass: "#cfd8c4", liquid: "#e6d98f", label: "#f7f3ea",
+    img: "/img/bt/grigiombra.jpg", glass: "#585947", liquid: "#e6d98f", label: "#f7f3ea", cap: "#697384",
   },
   {
     slug: "fuocorosa", name: "Fuoco Rosa", line: "Edizioni speciali", type: "Rosato", grape: "Susumaniello",
     denomination: "Salento IGT", organic: true,
     note: "Un delicato e fresco Susumaniello rosato, edizione dedicata all'arte e alla poesia.",
-    img: "/img/fuocorosa.jpg", glass: "#dfe3d8", liquid: "#ea8f86", label: "#f7f3ea",
+    img: "/img/bt/fuocorosa.jpg", glass: "#e7cbc9", liquid: "#ea8f86", label: "#f7f3ea", cap: "#ae719a",
   },
 ];
 

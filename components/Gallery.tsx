@@ -7,7 +7,7 @@ import { dict, getContent, type Lang } from "@/lib/i18n";
 function getItems(lang: Lang) {
   const { wines } = getContent(lang);
   const ph = dict(lang).ph;
-  const photos = ["masseria-pergolato", "filari-sera", "bottiglia-lago", "cena-corte-alto", "foglie-vendemmia", "serata-filari", "calice-tavola", "cena-terrazza", "vigna-primavera", "grigiombra-vitae", "masada-bottiglia"];
+  const photos = ["masseria-pergolato", "filari-sera", "bottiglia-lago", "masseria-corte", "foglie-vendemmia", "calice-tavola", "vigna-primavera", "grigiombra-vitae", "masada-bottiglia"];
   return [
   ...photos.map((k) => ({ src: `/img/foto/${k}.jpg`, alt: ph[k], cover: true })),
   ...wines.map((w) => ({ src: w.img, alt: `${w.name}, ${w.grape} ${w.denomination}` })),
