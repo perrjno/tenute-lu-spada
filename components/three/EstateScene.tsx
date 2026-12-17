@@ -213,7 +213,9 @@ function Appia() {
 
 function Masseria() {
   const y = height(2, -6);
-  const stone = <meshStandardMaterial color="#ece2cc" roughness={0.85} />;
+  // Colori della masseria reale (foto del sito): intonaco rosso e pergolato in legno scuro.
+  const stone = <meshStandardMaterial color="#8a2d33" roughness={0.85} />;
+  const wood = <meshStandardMaterial color="#3a2a22" roughness={0.9} />;
   return (
     <group position={[2, y, -6]} rotation-y={0.25}>
       <mesh position={[0, 2.2, 0]} castShadow receiveShadow>
@@ -233,6 +235,23 @@ function Masseria() {
         <boxGeometry args={[12.2, 0.3, 7.2]} />
         <meshStandardMaterial color="#d8ccb2" />
       </mesh>
+      {/* Pergolato della corte con le lucine */}
+      <mesh position={[0, 3.2, 6]} castShadow>
+        <boxGeometry args={[12, 0.15, 4.5]} />
+        {wood}
+      </mesh>
+      {[-5.8, -2, 2, 5.8].map((x) => (
+        <mesh key={x} position={[x, 1.6, 8.1]}>
+          <boxGeometry args={[0.2, 3.2, 0.2]} />
+          {wood}
+        </mesh>
+      ))}
+      {[-4.5, -1.5, 1.5, 4.5].map((x) => (
+        <mesh key={`l${x}`} position={[x, 3.05, 6]}>
+          <sphereGeometry args={[0.12, 8, 8]} />
+          <meshStandardMaterial color="#ffd89a" emissive="#ffc670" emissiveIntensity={2} />
+        </mesh>
+      ))}
       {/* Muro della corte */}
       {[[0, 0.6, 7.5, 18, 1.2, 0.5], [-9, 0.6, 3.5, 0.5, 1.2, 8], [11, 0.6, 3.5, 0.5, 1.2, 8]].map((b, i) => (
         <mesh key={i} position={[b[0], b[1], b[2]]}>

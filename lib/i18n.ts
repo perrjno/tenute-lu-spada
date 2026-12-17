@@ -95,6 +95,23 @@ const IT = {
   },
   vat: "P.IVA",
   drink: "Il consumo di alcol è riservato ai maggiorenni. Bevi responsabilmente.",
+  ph: {
+    "masseria-pergolato": "La masseria al tramonto, con il pergolato della sala degustazione",
+    "masseria-corte": "La corte della masseria con il pergolato e i tavoli",
+    "bottiglia-lago": "Una bottiglia tra le vigne, con il lago del Cillarese sullo sfondo",
+    "vigna-primavera": "I filari a spalliera in primavera",
+    "foglie-vendemmia": "Mani tra le foglie di vite in autunno",
+    "filari-sera": "I filari illuminati di sera, con l'insegna di Tenute Lu Spada",
+    "serata-filari": "Ospiti a una serata tra i filari",
+    "cena-tra-i-filari": "Una cena lunga tra i filari",
+    "cena-corte-alto": "Cena nella corte, vista dall'alto",
+    "cena-pergolato": "Cena sotto il pergolato illuminato",
+    "cena-terrazza": "Tavolata serale sotto il pergolato",
+    "calice-tavola": "Un calice di rosso versato a tavola",
+    "grigiombra-vitae": "Grigiombra premiato da Vitae, La Guida Vini 2027",
+    "masada-bottiglia": "La bottiglia di Masada",
+  } as Record<string, string>,
+  photoCaption: "Foto: Tenute Lu Spada",
 };
 
 export type Dict = typeof IT;
@@ -178,6 +195,23 @@ const EN: Dict = {
   },
   vat: "VAT no.",
   drink: "Alcohol is for adults of legal drinking age only. Please drink responsibly.",
+  ph: {
+    "masseria-pergolato": "The masseria at sunset, with the tasting room pergola",
+    "masseria-corte": "The masseria courtyard with its pergola and tables",
+    "bottiglia-lago": "A bottle among the vines, with Lake Cillarese behind",
+    "vigna-primavera": "Trellised vine rows in spring",
+    "foglie-vendemmia": "Hands among vine leaves in autumn",
+    "filari-sera": "The vine rows lit up at night, with the Tenute Lu Spada sign",
+    "serata-filari": "Guests at an evening among the vines",
+    "cena-tra-i-filari": "A long dinner among the vines",
+    "cena-corte-alto": "Dinner in the courtyard, seen from above",
+    "cena-pergolato": "Dinner under the lit pergola",
+    "cena-terrazza": "An evening table under the pergola",
+    "calice-tavola": "A glass of red poured at the table",
+    "grigiombra-vitae": "Grigiombra, awarded by Vitae, La Guida Vini 2027",
+    "masada-bottiglia": "The Masada bottle",
+  },
+  photoCaption: "Photos: Tenute Lu Spada",
 };
 
 export function dict(lang: Lang): Dict {

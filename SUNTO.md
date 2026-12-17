@@ -35,7 +35,7 @@ Italiano su http://localhost:3000, inglese su http://localhost:3000/en (selettor
 Next.js 15, React 19, Tailwind CSS 4, Three.js con React Three Fiber e Drei.
 
 ## Cosa manca / da decidere
-1. **Foto di paesaggio**: il sito attuale non ne ha di accessibili. Servono foto di vigne, lago, masseria per la galleria.
+1. **Foto**: ora ci sono 14 foto vere prese dal sito ufficiale (masseria, vigne, lago, serate, bottiglie), in public/img/foto. Esclusi ritratti di privati e targhe con nomi. Per una resa migliore servono gli originali ad alta risoluzione (sul sito sono al massimo 1000 px).
 2. Prezzi dei vini: sul sito attuale sono visibili solo dopo il login, quindi non sono riportati (gradazione, cantina, profilo e abbinamenti invece ci sono).
 3. La pagina "Adotta un filare" del sito attuale risulta inesistente (errore 404): verificare il link prima di pubblicare.
 4. Pubblicazione: creare la repository GitHub `tenute-lu-spada` e collegarla a Vercel (serve il tuo accesso agli account). Prima di pubblicare togliere il "non indicizzare" in `components/RootShell.tsx`.

@@ -8,6 +8,14 @@ import { dict, getContent, type Lang } from "@/lib/i18n";
 
 const h2 = "display text-[clamp(2.6rem,6vw,4.8rem)]";
 
+function Photo({ k, alt, ratio, sizes, className = "" }: { k: string; alt: string; ratio: string; sizes: string; className?: string }) {
+  return (
+    <figure className={`relative overflow-hidden rounded-sm bg-pietra ${ratio} ${className}`}>
+      <Image src={`/img/foto/${k}.jpg`} alt={alt} fill sizes={sizes} className="object-cover" />
+    </figure>
+  );
+}
+
 export default function HomePage({ lang }: { lang: Lang }) {
   const t = dict(lang);
   const { contact, experiences, stats, team } = getContent(lang);
@@ -30,6 +38,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
               <blockquote className="display text-4xl italic leading-tight text-cillarese md:text-5xl">{t.quote}</blockquote>
               <figcaption className="mt-4 text-sm text-inchiostro/70">{t.quoteBy}</figcaption>
             </figure>
+          </div>
+
+          <div className="mt-20 grid gap-4 md:grid-cols-[1.6fr_1fr]">
+            <Photo k="masseria-pergolato" alt={t.ph["masseria-pergolato"]} ratio="aspect-[3/2]" sizes="(min-width:768px) 60vw, 100vw" />
+            <Photo k="masseria-corte" alt={t.ph["masseria-corte"]} ratio="aspect-[3/2] md:aspect-auto" sizes="(min-width:768px) 38vw, 100vw" />
           </div>
 
           <h3 className="display mt-24 text-4xl text-cillarese">{t.people}</h3>
@@ -57,6 +70,10 @@ export default function HomePage({ lang }: { lang: Lang }) {
                 </div>
               ))}
             </div>
+            <div className="mt-16 grid grid-cols-2 gap-4">
+              <Photo k="bottiglia-lago" alt={t.ph["bottiglia-lago"]} ratio="aspect-[4/5]" sizes="50vw" />
+              <Photo k="vigna-primavera" alt={t.ph["vigna-primavera"]} ratio="aspect-[4/5]" sizes="50vw" />
+            </div>
           </div>
         </section>
 
@@ -66,6 +83,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             <div>
               <h2 className={`${h2} text-cillarese`}>{t.vineyardsTitle}</h2>
               <p className="measure mt-6 text-lg">{t.vineyardsText}</p>
+              <Photo k="foglie-vendemmia" alt={t.ph["foglie-vendemmia"]} ratio="aspect-[4/3]" sizes="(min-width:1024px) 45vw, 100vw" className="mt-10" />
             </div>
             <dl className="grid grid-cols-2 gap-x-8 gap-y-8 self-end">
               {t.grapes.map(([g, w]) => (
@@ -107,6 +125,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
               <Image src="/img/appia-wine-road.png" alt="Appia Wine Road" width={180} height={90} className="h-16 w-auto opacity-90 invert" />
             </div>
             <p className="measure mt-6 text-lg text-pietra">{t.expIntro}</p>
+            <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3">
+              <Photo k="cena-tra-i-filari" alt={t.ph["cena-tra-i-filari"]} ratio="aspect-[4/5]" sizes="(min-width:768px) 33vw, 50vw" />
+              <Photo k="filari-sera" alt={t.ph["filari-sera"]} ratio="aspect-[4/5]" sizes="(min-width:768px) 33vw, 50vw" />
+              <Photo k="cena-pergolato" alt={t.ph["cena-pergolato"]} ratio="aspect-[4/5]" sizes="33vw" className="hidden md:block" />
+            </div>
             <ul className="mt-14 border-t border-calce/15">
               {experiences.map((x) => (
                 <li key={x.name} className="grid gap-3 border-b border-calce/15 py-8 md:grid-cols-[1.1fr_2fr_auto] md:items-baseline md:gap-10">

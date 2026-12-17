@@ -6,7 +6,10 @@ import { dict, getContent, type Lang } from "@/lib/i18n";
 
 function getItems(lang: Lang) {
   const { wines } = getContent(lang);
+  const ph = dict(lang).ph;
+  const photos = ["masseria-pergolato", "filari-sera", "bottiglia-lago", "cena-corte-alto", "foglie-vendemmia", "serata-filari", "calice-tavola", "cena-terrazza", "vigna-primavera", "grigiombra-vitae", "masada-bottiglia"];
   return [
+  ...photos.map((k) => ({ src: `/img/foto/${k}.jpg`, alt: ph[k], cover: true })),
   ...wines.map((w) => ({ src: w.img, alt: `${w.name}, ${w.grape} ${w.denomination}` })),
   { src: "/img/appia-wine-road.png", alt: dict(lang).appiaLogo },
   ];
@@ -34,7 +37,7 @@ export default function Gallery({ lang }: { lang: Lang }) {
           <li key={it.src} className="w-[62vw] shrink-0 snap-start sm:w-[32vw] lg:w-[22vw]">
             <button onClick={() => setI(n)} className="group relative block w-full overflow-hidden rounded-sm bg-pietra/60">
               <span className="sr-only">{t.enlarge}: {it.alt}</span>
-              <Image src={it.src} alt="" width={600} height={800} sizes="(min-width:1024px) 22vw, 62vw" className="aspect-[3/4] w-full object-contain p-4 transition duration-500 group-hover:scale-[1.04]" />
+              <Image src={it.src} alt="" width={600} height={800} sizes="(min-width:1024px) 22vw, 62vw" className={`aspect-[3/4] w-full transition ${"cover" in it ? "object-cover" : "object-contain p-4"} duration-500 group-hover:scale-[1.04]`} />
             </button>
           </li>
         ))}
