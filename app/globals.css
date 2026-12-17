@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cillarese: #1e352b;
+  --color-cillarese-deep: #13241c;
+  --color-pietra: #e6dcc6;
+  --color-calce: #faf6ee;
+  --color-oro: #b48c48;
+  --color-oro-chiaro: #d4b67a;
+  --color-negroamaro: #4e1621;
+  --color-inchiostro: #1a221d;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-instrument), "Instrument Sans", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-calce);
+  color: var(--color-inchiostro);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--color-oro-chiaro); color: var(--color-cillarese-deep); }
+
+:focus-visible {
+  outline: 2px solid var(--color-oro);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; line-height: 1.02; }
+.measure { max-width: 62ch; }
+
+/* Sottile filo d'oro usato come unico ornamento: separa i capitoli della storia. */
+.filo { height: 1px; background: linear-gradient(90deg, var(--color-oro), transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
