@@ -3,8 +3,8 @@
 export type Wine = {
   slug: string;
   name: string;
-  line: "Linea Storia" | "Linea Lago" | "Edizioni speciali";
-  type: "Rosso" | "Bianco" | "Rosato";
+  line: string;
+  type: string;
   grape: string;
   denomination: string;
   organic: boolean;

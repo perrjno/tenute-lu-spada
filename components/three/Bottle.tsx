@@ -30,7 +30,7 @@ function useLabel(wine: Wine) {
     g.font = "500 22px Georgia, serif";
     g.fillText("TENUTE LU SPADA", cx, 100);
     g.font = "italic 600 64px Georgia, serif";
-    g.fillStyle = wine.type === "Rosso" ? "#4e1621" : "#1e352b";
+    g.fillStyle = wine.type === "Rosso" || wine.type === "Red" ? "#4e1621" : "#1e352b";
     g.fillText(wine.name, cx, 250);
     g.fillStyle = "#1e352b";
     g.font = "400 26px Georgia, serif";

@@ -5,9 +5,10 @@ import { Html, Sky } from "@react-three/drei";
 import { MutableRefObject, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { APPIA_X, LAKE, height, inPlot, plots } from "./terrain";
-import { pois } from "@/lib/content";
+type Poi = { id: string; title: string; pos: [number, number, number]; text: string };
 
 type Props = {
+  pois: Poi[];
   progress: MutableRefObject<number>;
   active: boolean;
   lite: boolean;
@@ -318,7 +319,7 @@ function CameraRig({ progress }: { progress: MutableRefObject<number> }) {
   return null;
 }
 
-function Pois({ onPoi }: { onPoi: (id: string) => void }) {
+function Pois({ onPoi, pois }: { onPoi: (id: string) => void; pois: Poi[] }) {
   return (
     <>
       {pois.map((p) => (
@@ -338,7 +339,7 @@ function Pois({ onPoi }: { onPoi: (id: string) => void }) {
   );
 }
 
-export default function EstateScene({ progress, active, lite, onPoi, showPois }: Props) {
+export default function EstateScene({ progress, active, lite, onPoi, showPois, pois }: Props) {
   return (
     <Canvas
       frameloop={active ? "always" : "never"}
@@ -371,7 +372,7 @@ export default function EstateScene({ progress, active, lite, onPoi, showPois }:
       <Masseria />
       <Birds lite={lite} />
       <CameraRig progress={progress} />
-      {showPois && <Pois onPoi={onPoi} />}
+      {showPois && <Pois onPoi={onPoi} pois={pois} />}
     </Canvas>
   );
 }

@@ -3,12 +3,14 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { details, lines, wines } from "@/lib/content";
+import { dict, getContent, type Lang } from "@/lib/i18n";
 import { useInView, useWebGL } from "./hooks";
 
 const Bottle = dynamic(() => import("./three/Bottle"), { ssr: false });
 
-export default function Wines() {
+export default function Wines({ lang }: { lang: Lang }) {
+  const t = dict(lang);
+  const { details, lines, wines } = getContent(lang);
   const [slug, setSlug] = useState("masada");
   const [photo, setPhoto] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
@@ -19,9 +21,9 @@ export default function Wines() {
   return (
     <section id="vini" className="bg-cillarese py-24 text-calce md:py-36">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <h2 className="display text-[clamp(2.6rem,6vw,4.8rem)]">I vini</h2>
+        <h2 className="display text-[clamp(2.6rem,6vw,4.8rem)]">{t.winesTitle}</h2>
         <p className="measure mt-4 text-lg text-pietra">
-          Nove etichette, soprattutto da varietà native di Brindisi: Negroamaro, Malvasia Nera di Brindisi e Susumaniello. Accanto a loro Primitivo, Minutolo e Vermentino.
+          {t.winesIntro}
         </p>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
@@ -47,33 +49,33 @@ export default function Wines() {
               </div>
             ))}
             <a href="https://tenuteluspada.it/storage/2024/05/Schede-Tecniche.Tenute-Lu-Spada.pdf" target="_blank" rel="noopener noreferrer" className="text-sm text-pietra underline decoration-oro underline-offset-4 hover:text-calce">
-              Scarica le schede tecniche (PDF)
+              {t.datasheets}
             </a>
           </div>
 
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div ref={stage} className="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-gradient-to-b from-cillarese-deep to-[#0f1d16]">
               {photo || webgl === false ? (
-                <Image src={wine.img} alt={`Bottiglia di ${wine.name}`} fill sizes="(min-width:1024px) 45vw, 90vw" className="object-contain p-8" />
+                <Image src={wine.img} alt={`${t.bottleOf} ${wine.name}`} fill sizes="(min-width:1024px) 45vw, 90vw" className="object-contain p-8" />
               ) : (
                 inView && <Bottle wine={wine} active={inView} />
               )}
               <div className="absolute right-3 top-3 flex rounded-full bg-cillarese-deep/80 p-1 text-xs">
                 <button onClick={() => setPhoto(false)} aria-pressed={!photo} className={`rounded-full px-3 py-1.5 ${!photo ? "bg-oro text-cillarese-deep" : "text-pietra"}`}>3D</button>
-                <button onClick={() => setPhoto(true)} aria-pressed={photo} className={`rounded-full px-3 py-1.5 ${photo ? "bg-oro text-cillarese-deep" : "text-pietra"}`}>Foto</button>
+                <button onClick={() => setPhoto(true)} aria-pressed={photo} className={`rounded-full px-3 py-1.5 ${photo ? "bg-oro text-cillarese-deep" : "text-pietra"}`}>{t.photo}</button>
               </div>
-              {!photo && webgl !== false && <p className="absolute bottom-3 left-0 right-0 text-center text-xs text-pietra/60">Trascina per ruotare la bottiglia</p>}
+              {!photo && webgl !== false && <p className="absolute bottom-3 left-0 right-0 text-center text-xs text-pietra/60">{t.drag}</p>}
             </div>
             <div className="mt-6" aria-live="polite">
-              <p className="text-sm text-pietra/70">{wine.line} · {wine.denomination}{wine.organic ? " · biologico" : ""}</p>
+              <p className="text-sm text-pietra/70">{wine.line} · {wine.denomination}{wine.organic ? ` · ${t.organic}` : ""}</p>
               <h3 className="display mt-1 text-5xl">{wine.name}</h3>
               <p className="measure mt-3 text-pietra">{wine.note}</p>
               <dl className="mt-6 grid gap-x-8 gap-y-4 text-[0.95rem] sm:grid-cols-2">
                 {[
-                  ["Al calice", details[wine.slug].taste],
-                  ["In vigna e in cantina", details[wine.slug].cellar],
-                  ["A tavola", details[wine.slug].pairing],
-                  ["Alcol e servizio", [details[wine.slug].alcohol, details[wine.slug].serve].filter(Boolean).join(" · ")],
+                  [t.wineKeys[0], details[wine.slug].taste],
+                  [t.wineKeys[1], details[wine.slug].cellar],
+                  [t.wineKeys[2], details[wine.slug].pairing],
+                  [t.wineKeys[3], [details[wine.slug].alcohol, details[wine.slug].serve].filter(Boolean).join(" · ")],
                 ].map(([k, v]) => (
                   <div key={k} className="border-t border-calce/10 pt-3">
                     <dt className="text-sm text-oro-chiaro">{k}</dt>
@@ -82,7 +84,7 @@ export default function Wines() {
                 ))}
               </dl>
               <a href="https://tenuteluspada.it/negozio/" target="_blank" rel="noopener noreferrer" className="mt-6 inline-block rounded-full border border-oro px-6 py-3 text-sm font-medium text-oro-chiaro transition hover:bg-oro hover:text-cillarese-deep">
-                Acquista nello shop
+                {t.buy}
               </a>
             </div>
           </div>

@@ -2,39 +2,15 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { pois } from "@/lib/content";
+import { dict, getContent, type Lang } from "@/lib/i18n";
 import { useInView, useLite, useWebGL } from "./hooks";
 
 const EstateScene = dynamic(() => import("./three/EstateScene"), { ssr: false });
 
-const chapters = [
-  {
-    title: "La Storia è Vino",
-    text: "Tenute Lu Spada, Brindisi. Quindici ettari di vigna tra il lago del Cillarese e l'Adriatico, sul tracciato della via Appia.",
-  },
-  {
-    title: "Una masseria del Cinquecento",
-    text: "Dal 2015 un terreno in semi abbandono è diventato vigneto. L'antica masseria è oggi la sala degustazione, con la terrazza sul lago.",
-  },
-  {
-    title: "Sessant'anni ad alberello",
-    text: "Con i terreni è arrivato un ettaro di Negroamaro di oltre sessant'anni, allevato ad alberello. Da quelle viti nasce il Masada.",
-  },
-  {
-    title: "L'oasi del Cillarese",
-    text: "Accanto ai filari, uccelli migratori e acquatici nidificano e svernano. Ai loro nomi è dedicata la Linea Lago.",
-  },
-  {
-    title: "Tra la via Appia e il mare",
-    text: "La brezza dell'Adriatico disegna il microclima. Il tratto brindisino dell'Appia è Patrimonio UNESCO dal 2024.",
-  },
-  {
-    title: "Esplora la tenuta",
-    text: "Tocca i punti sulla mappa per scoprire i luoghi, oppure prosegui per conoscere i vini.",
-  },
-];
-
-export default function Journey() {
+export default function Journey({ lang }: { lang: Lang }) {
+  const t = dict(lang);
+  const { pois } = getContent(lang);
+  const chapters = t.chapters.map(([title, text]) => ({ title, text }));
   const wrap = useRef<HTMLElement>(null);
   const progress = useRef(0);
   const [chapter, setChapter] = useState(0);
@@ -71,13 +47,13 @@ export default function Journey() {
   const last = chapter === chapters.length - 1;
 
   return (
-    <section ref={wrap} id="tenuta" aria-label="La tenuta in 3D" className="relative h-[600svh] bg-cillarese-deep">
+    <section ref={wrap} id="tenuta" aria-label={t.journeyLabel} className="relative h-[600svh] bg-cillarese-deep">
       <div className="sticky top-0 h-svh w-full overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9c3ae] via-[#d9b98c] to-[#6f7a3f]">
           {webgl === false ? (
             <div className="h-full w-full bg-gradient-to-b from-[#e9c79a] via-[#8a8a5a] to-cillarese" />
           ) : (
-            <EstateScene progress={progress} active={inView} lite={lite} onPoi={setPoi} showPois={last} />
+            <EstateScene progress={progress} active={inView} lite={lite} onPoi={setPoi} showPois={last} pois={pois} />
           )}
         </div>
         <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-cillarese-deep/60 to-transparent" />
@@ -104,7 +80,7 @@ export default function Journey() {
         </div>
 
         {/* Avanzamento del percorso */}
-        <ol className="absolute right-5 top-1/2 hidden -translate-y-1/2 flex-col gap-3 md:flex" aria-label="Capitoli">
+        <ol className="absolute right-5 top-1/2 hidden -translate-y-1/2 flex-col gap-3 md:flex" aria-label={t.chaptersLabel}>
           {chapters.map((c, i) => (
             <li key={c.title}>
               <button
@@ -122,7 +98,7 @@ export default function Journey() {
         </ol>
 
         {chapter === 0 && (
-          <p className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-sm md:block text-pietra/80 motion-safe:animate-pulse">Scorri per attraversare la tenuta</p>
+          <p className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-sm md:block text-pietra/80 motion-safe:animate-pulse">{t.scrollHint}</p>
         )}
 
         {current && (
@@ -130,7 +106,7 @@ export default function Journey() {
             <h3 id="poi-title" className="display text-3xl text-cillarese">{current.title}</h3>
             <p className="mt-3 text-inchiostro/85">{current.text}</p>
             <button onClick={() => setPoi(null)} className="mt-5 text-sm font-medium text-cillarese underline decoration-oro underline-offset-4">
-              Chiudi
+              {t.close}
             </button>
           </div>
         )}
