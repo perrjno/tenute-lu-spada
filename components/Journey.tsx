@@ -1,11 +1,15 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { dict, getContent, type Lang } from "@/lib/i18n";
 import { useInView, useLite, useWebGL } from "./hooks";
 
 const EstateScene = dynamic(() => import("./three/EstateScene"), { ssr: false });
+
+// Foto reali (sito ufficiale, senza volti) abbinate ai capitoli: masseria, alberello, lago, Appia di sera.
+const CHAPTER_PHOTOS = [null, "masseria-pergolato", "foglie-vendemmia", "bottiglia-lago", "filari-sera", null] as const;
 
 export default function Journey({ lang }: { lang: Lang }) {
   const t = dict(lang);
@@ -15,6 +19,7 @@ export default function Journey({ lang }: { lang: Lang }) {
   const progress = useRef(0);
   const [chapter, setChapter] = useState(0);
   const [poi, setPoi] = useState<string | null>(null);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const inView = useInView(wrap, "0px");
   const lite = useLite();
   const webgl = useWebGL();
@@ -43,6 +48,12 @@ export default function Journey({ lang }: { lang: Lang }) {
     return () => window.removeEventListener("keydown", k);
   }, []);
 
+  useEffect(() => {
+    const m = (e: PointerEvent) => setTilt({ x: e.clientX / window.innerWidth - 0.5, y: e.clientY / window.innerHeight - 0.5 });
+    window.addEventListener("pointermove", m, { passive: true });
+    return () => window.removeEventListener("pointermove", m);
+  }, []);
+
   const current = pois.find((p) => p.id === poi);
   const last = chapter === chapters.length - 1;
 
@@ -59,6 +70,37 @@ export default function Journey({ lang }: { lang: Lang }) {
         <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-cillarese-deep/60 to-transparent" />
         {/* Velatura per la leggibilità del testo */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-cillarese-deep/85 via-cillarese-deep/35 to-transparent" />
+
+        {/* Foto reali della tenuta che entrano in 3D a ogni capitolo: dal modello alla realtà */}
+        <div
+          className="pointer-events-none absolute right-4 top-20 w-[46vw] max-w-[440px] sm:right-16 md:top-24 md:w-[34vw]"
+          style={{ perspective: "1400px" }}
+          aria-hidden
+        >
+          {CHAPTER_PHOTOS.map((k, i) =>
+            k ? (
+              <figure
+                key={k}
+                className="absolute inset-x-0 top-0 aspect-[4/5] overflow-hidden rounded-sm shadow-2xl ring-1 ring-oro-chiaro/40 transition-all duration-[1100ms] ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none"
+                style={{
+                  transformStyle: "preserve-3d",
+                  transform:
+                    i === chapter
+                      ? `rotateY(${tilt.x * -8}deg) rotateX(${tilt.y * 6}deg) translateZ(0)`
+                      : i < chapter
+                        ? "rotateY(55deg) translateZ(-420px) translateX(-30%)"
+                        : "rotateY(-55deg) translateZ(-420px) translateX(30%)",
+                  opacity: i === chapter ? 1 : 0,
+                }}
+              >
+                <Image src={`/img/foto/${k}.jpg`} alt="" fill sizes="(min-width:768px) 34vw, 46vw" className="object-cover" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-cillarese-deep/80 to-transparent px-3 pb-2 pt-8 text-xs text-pietra md:text-sm">
+                  {t.ph[k]}
+                </figcaption>
+              </figure>
+            ) : null,
+          )}
+        </div>
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 px-6 pb-14 sm:px-12 md:pb-20">
           {chapters.map((c, i) => (
