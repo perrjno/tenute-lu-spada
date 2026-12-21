@@ -38,4 +38,4 @@ Next.js 15, React 19, Tailwind CSS 4, Three.js con React Three Fiber e Drei.
 1. **Foto**: 9 foto vere dal sito ufficiale (masseria, vigne, lago, bottiglie), senza volti di ospiti. Le bottiglie 3D usano le etichette reali ritagliate dalle foto ufficiali (public/img/wrap). Per una resa migliore servono gli originali ad alta risoluzione.
 2. Prezzi dei vini: sul sito attuale sono visibili solo dopo il login, quindi non sono riportati (gradazione, cantina, profilo e abbinamenti invece ci sono).
 3. La pagina "Adotta un filare" del sito attuale risulta inesistente (errore 404): verificare il link prima di pubblicare.
-4. Pubblicazione: creare la repository GitHub `tenute-lu-spada` e collegarla a Vercel (serve il tuo accesso agli account). Prima di pubblicare togliere il "non indicizzare" in `components/RootShell.tsx`.
+4. Pubblicato in prova (escluso da Google): https://tenute-lu-spada.vercel.app - codice su https://github.com/perrjno/tenute-lu-spada. Per aggiornamenti automatici a ogni push manca da installare l'integrazione GitHub di Vercel.
